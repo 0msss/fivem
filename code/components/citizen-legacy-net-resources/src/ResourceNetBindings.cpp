@@ -209,6 +209,8 @@ namespace fx
 
 		int bps = context.GetArgument<int>(3);
 
+		Instance<NetLibrary>::Get()->OnTriggerServerEvent(eventName, eventPayload);
+
 		auto reassembler = Instance<fx::ResourceManager>::Get()->GetComponent<fx::EventReassemblyComponent>();
 		if (Instance<ICoreGameInit>::Get()->IsNetVersionOrHigher(net::NetBitVersion::netVersion5))
 		{
